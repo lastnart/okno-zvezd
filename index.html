@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Выберите подходящее время для наблюдения за ночным небом и сохраните его в журнал.">
+  <title>Окно звёзд · Планировщик наблюдений</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./sky.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">К приложению</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#forecast"><span class="brand-icon" aria-hidden="true">✦</span> Окно звёзд</a>
+      <nav aria-label="Разделы">
+        <a href="#forecast" data-nav="forecast">Прогноз</a>
+        <a href="#journal" data-nav="journal">Журнал <span id="entry-count">0</span></a>
+      </nav>
+      <button class="secondary demo-trigger" id="demo" type="button">Деморежим</button>
+    </div>
+  </header>
+  <main class="shell" id="workspace">
+    <section id="forecast-view" aria-labelledby="main-title">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow" id="hero-label">ПЛАНИРОВЩИК НАБЛЮДЕНИЙ</p>
+          <h1 id="main-title">Когда небо<br><em>будет ясным?</em></h1>
+          <p class="hero-summary">Найдите город, сравните ночные часы и выберите время для наблюдения.</p>
+          <form id="search-form" class="search" novalidate>
+            <label class="visually-hidden" for="city-query">Город</label>
+            <input id="city-query" type="search" placeholder="Например, Казань" maxlength="100" autocomplete="off" aria-describedby="search-status">
+            <button type="submit" class="primary">Найти город <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+        <div class="sky-visual" aria-hidden="true">
+          <div class="sky-chart">
+            <div class="sky-axis"></div>
+            <div class="sky-axis sky-axis-vertical"></div>
+            <div class="sky-ring sky-ring-outer"></div>
+            <div class="sky-ring sky-ring-middle"></div>
+            <div class="sky-ring sky-ring-inner"></div>
+            <div class="sky-orbit sky-orbit-outer">
+              <span class="sky-satellite sky-satellite-star">✧</span>
+              <span class="sky-satellite sky-satellite-dot sky-satellite-opposite"></span>
+            </div>
+            <div class="sky-orbit sky-orbit-middle">
+              <span class="sky-satellite sky-satellite-dot"></span>
+              <span class="sky-satellite sky-satellite-star sky-satellite-opposite">✦</span>
+            </div>
+            <div class="sky-orbit sky-orbit-inner">
+              <span class="sky-satellite sky-satellite-dot"></span>
+            </div>
+            <div class="sky-glow"></div>
+            <span class="sky-core">✦</span>
+          </div>
+        </div>
+      </div>
+      <div class="search-feedback" id="search-feedback" hidden>
+        <p id="search-status" role="status"></p>
+        <div id="search-results" class="city-results"></div>
+      </div>
+      <section id="forecast-panel" class="forecast-panel" aria-labelledby="forecast-title">
+        <div class="forecast-heading">
+          <div>
+            <p class="eyebrow" id="forecast-label">72 ЧАСА</p>
+            <h2 id="forecast-title" tabindex="-1">Ночные окна</h2>
+            <p id="forecast-meta" class="muted">Выберите город, чтобы загрузить почасовой прогноз.</p>
+          </div>
+          <div id="cloud-control" class="cloud-control" hidden>
+            <label for="max-cloud">Макс. облачность <output id="cloud-value" for="max-cloud">30%</output></label>
+            <input id="max-cloud" type="range" min="0" max="100" step="1" value="30">
+          </div>
+        </div>
+        <p id="forecast-status" role="status" hidden></p>
+        <div id="forecast-content" hidden>
+          <div class="legend" aria-label="Обозначения">
+            <span class="key-clear">Подходит</span><span class="key-cloudy">Ночь вне порога</span><span class="key-day">Светло</span><span class="key-missing">Нет данных</span>
+          </div>
+          <div id="timeline" class="timeline"></div>
+          <div class="window-heading">
+            <h3>Подходящие интервалы</h3>
+            <p class="muted">Осадки ≤ 20%. Луна и засветка не учитываются.</p>
+          </div>
+          <div id="windows" class="windows"></div>
+        </div>
+      </section>
+    </section>
+    <section id="journal-view" class="journal" aria-labelledby="journal-title" hidden>
+      <p class="eyebrow">СОХРАНЁННЫЕ НАБЛЮДЕНИЯ</p>
+      <h1 id="journal-title">Журнал</h1>
+      <p class="hero-summary">Храните выбранные интервалы и записывайте, что увидели.</p>
+      <div id="journal-list" class="journal-list"></div>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+  <footer class="shell footer">
+    <span>Окно звёзд</span>
+    <span>Данные прогноза <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Поиск <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a></span>
+  </footer>
+</body>
+</html>
