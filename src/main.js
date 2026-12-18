@@ -27,7 +27,7 @@ const loadForecast = createForecastLoader();
 const cityInput = byId('city-query');
 const cloudInput = byId('max-cloud');
 const statusText = {
-  clear: 'Подходит', cloudy: 'Ночь вне порога', day: 'Светло', missing: 'Нет данных'
+  clear: 'Подходит', cloudy: 'Ночь, но мешает погода', day: 'Светло', missing: 'Нет данных'
 };
 
 let searchRequest;
