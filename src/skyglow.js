@@ -1,7 +1,5 @@
 const atlasRoot = new URL('../data/skyglow/', import.meta.url);
 
-const bands = ['0,01', '0,02', '0,04', '0,08', '0,16', '0,32', '0,64',
-  '1,28', '2,56', '5,12', '10,2', '20,5', '41'];
 const levels = [
   { title: 'Низкая засветка', tone: 'low' },
   { title: 'Умеренная засветка', tone: 'moderate' },
@@ -10,12 +8,10 @@ const levels = [
 ];
 
 export function describeBand(band) {
-  if (!Number.isInteger(band) || band < 0 || band > bands.length) return null;
-  const level = band < 5 ? 0 : band < 8 ? 1 : band < 10 ? 2 : 3;
-  const range = band === 0 ? `менее ${bands[0]}×`
-    : band === bands.length ? `${bands.at(-1)}× и выше`
-    : `${bands[band - 1]}–${bands[band]}×`;
-  return { ...levels[level], range };
+  if (!Number.isInteger(band) || band < 0 || band > 13) return null;
+  // The app groups atlas bands at 0.32×, 5.12× and 20.5× natural brightness.
+  const level = band < 6 ? 0 : band < 10 ? 1 : band < 12 ? 2 : 3;
+  return levels[level];
 }
 
 export function atlasCell(atlas, { latitude, longitude }) {
