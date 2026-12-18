@@ -88,6 +88,28 @@ def run(browser, base, artifacts):
     passed("Кэш прогноза", "Открыть тот же город повторно.",
            "Используется ранее загруженный прогноз.", "Счётчик сетевых запросов остался равен 2.")
 
+    expect(page.locator("#site-city-glow")).to_contain_text("Очень высокая засветка")
+    page.route("https://tile.openstreetmap.org/**", lambda route: route.abort())
+    page.get_by_text("Сравнить с другой точкой", exact=True).click()
+    expect(page.locator("#site-map.leaflet-container")).to_be_visible()
+    page.locator("#site-map").click(position={"x": 180, "y": 120})
+    expect(page.locator("#site-point-coords")).not_to_be_empty()
+    page.get_by_label("Широта", exact=True).fill("90")
+    page.get_by_role("button", name="Оценить точку").click()
+    expect(page.locator("#site-point-glow")).to_contain_text("В атласе нет данных")
+    page.get_by_label("Широта", exact=True).fill("55,50")
+    page.get_by_label("Долгота", exact=True).fill("49,10")
+    page.get_by_role("button", name="Оценить точку").click()
+    expect(page.locator("#site-point-coords")).to_have_text("55.5000°, 49.1000°")
+    expect(page.locator("#site-point-glow")).to_contain_text("засветка")
+    assert calls["weather"] == 2
+    page.get_by_role("button", name="Сбросить точку").click()
+    expect(page.locator("#site-point-glow")).to_have_text("Выберите точку для сравнения.")
+    page.get_by_text("Сравнить с другой точкой", exact=True).click()
+    passed("Засветка по координатам", "Выбрать точку на карте, сравнить координаты, сбросить.",
+           "Работают карта, оценка и состояние без данных. Погода не запрашивается заново.",
+           "Обе оценки отображены, отсутствие данных подписано, сброс возвращает исходное состояние.")
+
     page.get_by_role("button", name="Сохранить", exact=True).first.click()
     expect(page.get_by_role("button", name="Сохранено", exact=True).first).to_have_attribute("aria-disabled", "true")
     page.get_by_role("link", name="Журнал").click()

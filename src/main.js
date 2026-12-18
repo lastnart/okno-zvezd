@@ -1,5 +1,6 @@
 import { createForecastLoader, searchCities } from './api.js';
 import { demoForecast, DEMO_CITY } from './demo.js';
+import { showObservationSite } from './observation-site.js';
 import { cleanNote, NOTE_LIMIT, readState, writeState } from './storage.js';
 import { dateLabel, HOUR, hourlySlots, localDateKey, observationWindows, timeLabel } from './windows.js';
 
@@ -116,6 +117,7 @@ async function selectCity(city) {
   byId('search-feedback').hidden = true;
   cityInput.value = city.name;
   forecastHeading(city, false);
+  showObservationSite(city);
   byId('forecast-title').focus();
   byId('forecast-content').hidden = true;
   byId('cloud-control').hidden = true;
@@ -140,6 +142,7 @@ function startDemo() {
   cityInput.removeAttribute('aria-invalid');
   cityInput.value = DEMO_CITY.name;
   forecastHeading(DEMO_CITY, true);
+  showObservationSite(null);
   current = { ...demoForecast(), city: DEMO_CITY, demo: true };
   renderForecast();
   byId('forecast-title').focus({ preventScroll: true });

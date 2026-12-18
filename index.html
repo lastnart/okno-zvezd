@@ -8,6 +8,9 @@
   <title>Окно звёзд · Планировщик наблюдений</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./sky.css">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./observation-site.css">
+  <script defer src="./vendor/leaflet/leaflet.js"></script>
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
@@ -74,6 +77,53 @@
             <input id="max-cloud" type="range" min="0" max="100" step="1" value="30">
           </div>
         </div>
+        <section class="observation-site" id="observation-site" aria-labelledby="site-title" hidden>
+          <div class="site-overview">
+            <div class="site-intro">
+              <h3 id="site-title">Засветка неба</h3>
+              <p class="muted">Шкала ниже показывает погодные окна для города.</p>
+            </div>
+            <div class="site-reading">
+              <span class="site-reading-label"><span class="site-dot" aria-hidden="true"></span><span id="site-city-name"></span></span>
+              <span class="muted site-coords" id="site-city-coords"></span>
+              <p id="site-city-glow" class="site-glow" role="status"></p>
+            </div>
+          </div>
+          <details id="site-details">
+            <summary>Сравнить с другой точкой</summary>
+            <div class="site-grid">
+              <div>
+                <p class="muted site-map-hint" id="site-map-hint">Укажите точку на карте или введите координаты.</p>
+                <div id="site-map" aria-label="Карта выбора точки наблюдения" aria-describedby="site-map-hint"></div>
+                <p class="muted" id="site-map-error" hidden>Карта недоступна. Можно ввести координаты.</p>
+              </div>
+              <div class="site-selection">
+                <div class="site-reading">
+                  <span class="site-reading-label"><span class="site-dot site-dot-point" aria-hidden="true"></span>Точка на карте</span>
+                  <span class="muted site-coords" id="site-point-coords"></span>
+                  <p id="site-point-glow" class="site-glow" role="status"></p>
+                </div>
+                <form id="site-coordinates">
+                  <div class="site-fields">
+                    <label>Широта <input id="site-latitude" inputmode="decimal" maxlength="20"></label>
+                    <label>Долгота <input id="site-longitude" inputmode="decimal" maxlength="20"></label>
+                  </div>
+                  <p class="site-coordinate-error" id="site-coordinate-error" role="status"></p>
+                  <div class="site-actions">
+                    <button class="secondary" type="submit">Оценить точку</button>
+                    <button class="secondary" type="button" id="site-reset" hidden>Сбросить точку</button>
+                  </div>
+                </form>
+                <a id="site-osm-link" target="_blank" rel="noopener" hidden>Открыть точку в OpenStreetMap ↗</a>
+              </div>
+            </div>
+          </details>
+          <p class="site-source muted">Оценка свечения над точкой относительно естественного фона.
+            <a href="https://doi.org/10.5880/GFZ.1.4.2016.001" target="_blank" rel="noopener">Данные GFZ</a> ·
+            <a href="https://doi.org/10.1126/sciadv.1600377" target="_blank" rel="noopener">Falchi и соавт. (2016)</a> ·
+            <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>
+          </p>
+        </section>
         <p id="forecast-status" role="status" hidden></p>
         <div id="forecast-content" hidden>
           <div class="legend" aria-label="Обозначения">
@@ -82,7 +132,7 @@
           <div id="timeline" class="timeline"></div>
           <div class="window-heading">
             <h3>Подходящие интервалы</h3>
-            <p class="muted">Осадки ≤ 20%. Луна и засветка не учитываются.</p>
+            <p class="muted">Погодный отбор. Осадки ≤ 20%.</p>
           </div>
           <div id="windows" class="windows"></div>
         </div>
