@@ -1,4 +1,4 @@
-import { createSkyglowLoader } from './skyglow.js';
+import { createSkyglowLoader } from './skyglow.js?v=skyglow-levels-2';
 
 const byId = id => document.getElementById(id);
 const readSkyglow = createSkyglowLoader();
