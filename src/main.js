@@ -1,6 +1,6 @@
 import { createForecastLoader, searchCities } from './api.js';
 import { demoForecast, DEMO_CITY } from './demo.js';
-import { showObservationSite } from './observation-site.js?v=skyglow-levels-3';
+import { showObservationSite } from './observation-site.js?v=site-overview-4';
 import { cleanNote, NOTE_LIMIT, readState, writeState } from './storage.js';
 import { dateLabel, HOUR, hourlySlots, localDateKey, observationWindows, timeLabel } from './windows.js';
 

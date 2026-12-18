@@ -4,6 +4,7 @@ const byId = id => document.getElementById(id);
 const readSkyglow = createSkyglowLoader();
 const panel = byId('observation-site');
 const details = byId('site-details');
+const compareToggle = byId('site-compare-toggle');
 const mapNode = byId('site-map');
 const inputs = { latitude: byId('site-latitude'), longitude: byId('site-longitude') };
 const locationLink = byId('site-osm-link');
@@ -56,8 +57,13 @@ function updateInputs(place) {
   errorText.textContent = '';
 }
 
+function setComparisonOpen(open) {
+  details.hidden = !open;
+  compareToggle.setAttribute('aria-expanded', String(open));
+}
+
 function updateMap() {
-  if (!city || !details.open || panel.hidden || !panel.getClientRects().length) return;
+  if (!city || details.hidden || panel.hidden || !panel.getClientRects().length) return;
   const L = globalThis.L;
   if (!L) {
     mapNode.hidden = true;
@@ -121,7 +127,7 @@ export function showObservationSite(nextCity) {
   city = nextCity;
   panel.hidden = !city;
   requests.delete(cityReading);
-  details.open = false;
+  setComparisonOpen(false);
   clearPoint();
   if (!city) return;
 
@@ -157,5 +163,8 @@ reset.addEventListener('click', () => {
   inputs.latitude.focus();
 });
 
-details.addEventListener('toggle', updateMap);
+compareToggle.addEventListener('click', () => {
+  setComparisonOpen(details.hidden);
+  updateMap();
+});
 window.addEventListener('hashchange', updateMap);

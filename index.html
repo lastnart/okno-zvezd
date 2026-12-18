@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./sky.css">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./observation-site.css?v=site-overview-3">
+  <link rel="stylesheet" href="./observation-site.css?v=site-overview-4">
   <script defer src="./vendor/leaflet/leaflet.js"></script>
-  <script type="module" src="./src/main.js?v=skyglow-levels-3"></script>
+  <script type="module" src="./src/main.js?v=site-overview-4"></script>
 </head>
 <body>
   <a class="skip" href="#workspace">К приложению</a>
@@ -84,40 +84,40 @@
               <span class="muted site-coords" id="site-city-coords"></span>
               <p id="site-city-glow" class="site-glow" role="status"></p>
             </div>
-            <details class="site-definition">
-              <summary>Что такое засветка неба?</summary>
-              <p class="muted">Засветка неба — это свечение от городских огней, из-за которого хуже видны звёзды.</p>
-            </details>
-          </div>
-          <details id="site-details">
-            <summary>Сравнить с другой точкой</summary>
-            <div class="site-grid">
-              <div>
-                <p class="muted site-map-hint" id="site-map-hint">Укажите точку на карте или введите координаты.</p>
-                <div id="site-map" aria-label="Карта выбора точки наблюдения" aria-describedby="site-map-hint"></div>
-                <p class="muted" id="site-map-error" hidden>Карта недоступна. Можно ввести координаты.</p>
-              </div>
-              <div class="site-selection">
-                <div class="site-reading">
-                  <span class="site-reading-label"><span class="site-dot site-dot-point" aria-hidden="true"></span>Точка на карте</span>
-                  <span class="muted site-coords" id="site-point-coords"></span>
-                  <p id="site-point-glow" class="site-glow" role="status"></p>
-                </div>
-                <form id="site-coordinates">
-                  <div class="site-fields">
-                    <label>Широта <input id="site-latitude" inputmode="decimal" maxlength="20"></label>
-                    <label>Долгота <input id="site-longitude" inputmode="decimal" maxlength="20"></label>
-                  </div>
-                  <p class="site-coordinate-error" id="site-coordinate-error" role="status"></p>
-                  <div class="site-actions">
-                    <button class="secondary" type="submit">Оценить точку</button>
-                    <button class="secondary" type="button" id="site-reset" hidden>Сбросить точку</button>
-                  </div>
-                </form>
-                <a id="site-osm-link" target="_blank" rel="noopener" hidden>Открыть точку в OpenStreetMap ↗</a>
-              </div>
+            <div class="site-disclosures">
+              <details class="site-definition">
+                <summary>Что такое засветка неба?</summary>
+                <p class="muted">Засветка неба — это свечение от городских огней, из-за которого хуже видны звёзды.</p>
+              </details>
+              <button class="site-compare-toggle" id="site-compare-toggle" type="button" aria-controls="site-details" aria-expanded="false">Сравнить с другой точкой</button>
             </div>
-          </details>
+          </div>
+          <div class="site-grid" id="site-details" hidden>
+            <div>
+              <p class="muted site-map-hint" id="site-map-hint">Укажите точку на карте или введите координаты.</p>
+              <div id="site-map" aria-label="Карта выбора точки наблюдения" aria-describedby="site-map-hint"></div>
+              <p class="muted" id="site-map-error" hidden>Карта недоступна. Можно ввести координаты.</p>
+            </div>
+            <div class="site-selection">
+              <div class="site-reading">
+                <span class="site-reading-label"><span class="site-dot site-dot-point" aria-hidden="true"></span>Точка на карте</span>
+                <span class="muted site-coords" id="site-point-coords"></span>
+                <p id="site-point-glow" class="site-glow" role="status"></p>
+              </div>
+              <form id="site-coordinates">
+                <div class="site-fields">
+                  <label>Широта <input id="site-latitude" inputmode="decimal" maxlength="20"></label>
+                  <label>Долгота <input id="site-longitude" inputmode="decimal" maxlength="20"></label>
+                </div>
+                <p class="site-coordinate-error" id="site-coordinate-error" role="status"></p>
+                <div class="site-actions">
+                  <button class="secondary" type="submit">Оценить точку</button>
+                  <button class="secondary" type="button" id="site-reset" hidden>Сбросить точку</button>
+                </div>
+              </form>
+              <a id="site-osm-link" target="_blank" rel="noopener" hidden>Открыть точку в OpenStreetMap ↗</a>
+            </div>
+          </div>
           <p class="site-source muted">
             <a href="https://doi.org/10.5880/GFZ.1.4.2016.001" target="_blank" rel="noopener">Данные GFZ</a> ·
             <a href="https://doi.org/10.1126/sciadv.1600377" target="_blank" rel="noopener">Falchi и соавт. (2016)</a> ·
