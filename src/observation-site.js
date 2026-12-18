@@ -1,4 +1,4 @@
-import { createSkyglowLoader } from './skyglow.js?v=skyglow-levels-2';
+import { createSkyglowLoader } from './skyglow.js?v=skyglow-levels-3';
 
 const byId = id => document.getElementById(id);
 const readSkyglow = createSkyglowLoader();
@@ -36,7 +36,7 @@ async function updateReading(node, coordinates) {
   try {
     const estimate = await readSkyglow(coordinates);
     if (requests.get(node) !== token) return;
-    if (estimate) setReading(node, estimate.title, estimate.tone);
+    if (estimate) setReading(node, `${estimate.title} · ${estimate.range}`, estimate.tone);
     else setReading(node, 'В атласе нет данных для этой точки.');
   } catch {
     if (requests.get(node) !== token) return;
