@@ -19,10 +19,17 @@
 .site-glow[data-tone="high"] { color: #ffd594; }
 .site-glow[data-tone="very-high"] { color: #ffafb5; }
 .site-retry { padding: 4px; background: transparent; border: 0; color: var(--lime); text-decoration: underline; font: inherit; }
-.observation-site details { margin-top: 12px; }
-.observation-site summary { width: fit-content; padding: 7px 2px; color: var(--lime); cursor: pointer; font-size: 13px; font-weight: 700; }
-.observation-site .site-definition { margin-top: 0; }
-.site-definition summary { padding-block: 4px; font-weight: 400; }
+.site-disclosures { display: grid; justify-items: start; gap: 2px; }
+.site-definition summary, .site-compare-toggle { width: fit-content; padding: 4px 2px; color: var(--lime); cursor: pointer; font-size: 13px; }
+.site-compare-toggle { border: 0; background: transparent; font-weight: 700; text-align: start; }
+.site-compare-toggle::before {
+  display: inline-block;
+  margin-inline-end: 5px;
+  border: 4px solid transparent;
+  border-inline-start-color: currentColor;
+  content: '';
+}
+.site-compare-toggle[aria-expanded="true"]::before { transform: rotate(90deg); }
 .site-definition p { margin: 3px 0 0 2px; }
 .site-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; align-items: start; padding-top: 7px; }
 #site-map {
