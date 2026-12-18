@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./sky.css">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="./observation-site.css">
+  <link rel="stylesheet" href="./observation-site.css?v=site-overview-2">
   <script defer src="./vendor/leaflet/leaflet.js"></script>
   <script type="module" src="./src/main.js?v=skyglow-levels-3"></script>
 </head>
@@ -77,21 +77,17 @@
             <input id="max-cloud" type="range" min="0" max="100" step="1" value="30">
           </div>
         </div>
-        <section class="observation-site" id="observation-site" aria-labelledby="site-title" hidden>
+        <section class="observation-site" id="observation-site" aria-label="Засветка неба" hidden>
           <div class="site-overview">
-            <div class="site-intro">
-              <h3 id="site-title">Засветка неба</h3>
-              <p class="muted">Шкала ниже показывает погодные окна для города.</p>
-              <details class="site-definition">
-                <summary>Что такое засветка неба?</summary>
-                <p class="muted">Засветка неба — это свечение от городских огней, из-за которого хуже видны звёзды.</p>
-              </details>
-            </div>
             <div class="site-reading">
               <span class="site-reading-label"><span class="site-dot" aria-hidden="true"></span><span id="site-city-name"></span></span>
               <span class="muted site-coords" id="site-city-coords"></span>
               <p id="site-city-glow" class="site-glow" role="status"></p>
             </div>
+            <details class="site-definition">
+              <summary>Что такое засветка неба?</summary>
+              <p class="muted">Засветка неба — это свечение от городских огней, из-за которого хуже видны звёзды.</p>
+            </details>
           </div>
           <details id="site-details">
             <summary>Сравнить с другой точкой</summary>
