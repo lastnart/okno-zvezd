@@ -17,7 +17,12 @@ test('atlas coordinates select the correct row and tile, including edge tiles', 
 
 test('missing data stays distinct from a genuinely dark part of the atlas', () => {
   assert.equal(describeBand(255), null);
-  assert.deepEqual(describeBand(0), { title: 'Низкая засветка', tone: 'low', range: 'менее 0,01×' });
-  assert.equal(describeBand(8).range, '1,28–2,56×');
-  assert.equal(describeBand(13).range, '41× и выше');
+  assert.deepEqual(describeBand(0), { title: 'Низкая засветка', tone: 'low' });
+});
+
+test('app categories switch at 0.32×, 5.12× and 20.5×', () => {
+  for (const [band, tone] of [[5, 'low'], [6, 'moderate'], [9, 'moderate'],
+    [10, 'high'], [11, 'high'], [12, 'very-high'], [13, 'very-high']]) {
+    assert.equal(describeBand(band).tone, tone);
+  }
 });

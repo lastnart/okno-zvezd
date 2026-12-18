@@ -36,7 +36,7 @@ async function updateReading(node, coordinates) {
   try {
     const estimate = await readSkyglow(coordinates);
     if (requests.get(node) !== token) return;
-    if (estimate) setReading(node, `${estimate.title} · ${estimate.range}`, estimate.tone);
+    if (estimate) setReading(node, estimate.title, estimate.tone);
     else setReading(node, 'В атласе нет данных для этой точки.');
   } catch {
     if (requests.get(node) !== token) return;
